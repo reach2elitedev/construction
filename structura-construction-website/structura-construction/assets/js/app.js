@@ -1,0 +1,5 @@
+document.addEventListener('DOMContentLoaded',()=>{const loader=document.getElementById('pageLoader');window.addEventListener('load',()=>loader?.classList.add('done'));setTimeout(()=>loader?.classList.add('done'),1800);
+const toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('mainNav');toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+const banner=document.getElementById('cookieBanner'),accept=document.getElementById('cookieAccept');if(!localStorage.getItem('structura-cookie-choice')&&banner)banner.hidden=false;accept?.addEventListener('click',()=>{localStorage.setItem('structura-cookie-choice','accepted');banner.hidden=true;});
+document.querySelectorAll('form[data-loading]').forEach(form=>form.addEventListener('submit',()=>{const btn=form.querySelector('[type=submit]');if(btn){btn.disabled=true;btn.dataset.original=btn.textContent;btn.textContent='Sending…';}}));
+});
